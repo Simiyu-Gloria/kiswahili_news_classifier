@@ -1,0 +1,8 @@
+pandas
+matplotlib
+scikit-learn
+transformers
+datasets
+torch
+accelerate
+gradio

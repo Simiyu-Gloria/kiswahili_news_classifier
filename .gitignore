@@ -1,0 +1,10 @@
+# virtual environment
+venv/
+.venv/
+# Python cache
+__pycache__/
+*.pyc
+# trained model files are too big for GitHub - they go to Hugging Face Hub
+models/
+results/checkpoints/
+.ipynb_checkpoints/
