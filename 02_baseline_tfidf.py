@@ -14,7 +14,6 @@ Models:
 Run:  python 02_baseline_tfidf.py
 """
 
-import json
 import joblib
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -25,17 +24,22 @@ from sklearn.metrics import (accuracy_score, precision_score, recall_score,
                              f1_score, classification_report,
                              confusion_matrix, ConfusionMatrixDisplay)
 
+import config   # shared paths, labels and settings (see config.py)
+import utils    # shared helper functions (see utils.py)
+
+# fix random number generators so the results can be reproduced
+utils.set_seed()
+
 
 # ---------------------------------------------------------------
 # 1. Load the processed data from Step 1
 # ---------------------------------------------------------------
-train = pd.read_csv("data/processed/train.csv")
-dev = pd.read_csv("data/processed/validation.csv")
-test = pd.read_csv("data/processed/test.csv")
+train = pd.read_csv(config.TRAIN_CSV)
+dev = pd.read_csv(config.VAL_CSV)
+test = pd.read_csv(config.TEST_CSV)
 
-with open("data/processed/label_map.json") as f:
-    label_map = json.load(f)
-label_names = [label_map["id2label"][str(i)] for i in range(len(label_map["id2label"]))]
+# label names in their fixed order (index = label number), from config.py
+label_names = config.LABEL_NAMES
 
 
 # ---------------------------------------------------------------
@@ -103,14 +107,14 @@ print(classification_report(y_test, lr_pred, target_names=label_names, digits=3)
 # 5. Save the results (used later for the comparison table / chart)
 # ---------------------------------------------------------------
 results = pd.DataFrame([nb_results, lr_results])
-results.to_csv("results/baseline_metrics.csv", index=False)
+results.to_csv(config.RESULTS_DIR / "baseline_metrics.csv", index=False)
 print("\nSummary:\n", results.to_string(index=False))
 
 # save each test prediction so we can study the mistakes later
 test_out = test[["text", "label_name"]].copy()
 test_out["nb_pred"] = [label_names[i] for i in nb_pred]
 test_out["lr_pred"] = [label_names[i] for i in lr_pred]
-test_out.to_csv("results/baseline_test_predictions.csv", index=False)
+test_out.to_csv(config.RESULTS_DIR / "baseline_test_predictions.csv", index=False)
 
 
 # ---------------------------------------------------------------
@@ -122,13 +126,13 @@ fig, ax = plt.subplots(figsize=(7, 6))
 disp.plot(ax=ax, cmap="Blues", xticks_rotation=45, colorbar=False)
 plt.title("Confusion matrix - TF-IDF + Logistic Regression (test set)")
 plt.tight_layout()
-plt.savefig("results/confusion_matrix_baseline_lr.png", dpi=150)
+plt.savefig(config.RESULTS_DIR / "confusion_matrix_baseline_lr.png", dpi=150)
 
 
 # ---------------------------------------------------------------
 # 7. Save the baseline model (small file, fine for GitHub)
 # ---------------------------------------------------------------
-joblib.dump(vectorizer, "results/baseline_tfidf_vectorizer.joblib")
-joblib.dump(lr_model, "results/baseline_lr_model.joblib")
+joblib.dump(vectorizer, config.RESULTS_DIR / "baseline_tfidf_vectorizer.joblib")
+joblib.dump(lr_model, config.RESULTS_DIR / "baseline_lr_model.joblib")
 
 print("\nDone. Results saved in results/")
