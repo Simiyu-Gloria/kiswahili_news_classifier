@@ -129,7 +129,10 @@ def collect():
     print(f"{len(urls)} URLs in list | {len(done)} already collected | {len(todo)} to fetch")
 
     new_rows, failed = [], []
-    next_id = len(collected) + 1
+    # next id = highest existing A-number + 1 (NOT the row count: after
+    # deleting rows, counting would re-use an id that already exists)
+    a_ids = collected["id"].astype(str).str.extract(r"^A(\d+)$")[0].dropna()
+    next_id = int(a_ids.astype(int).max()) + 1 if len(a_ids) else 1
     for _, row in todo.iterrows():
         url = row["url"]
         if not allowed_by_robots(url):
@@ -196,12 +199,83 @@ def make_sheets(annotators):
     print("Allowed labels:", ", ".join(config.LABEL_NAMES))
 
 
+# ---------------------------------------------------------------
+# Main job 3: discover article URLs from a section / listing page
+# ---------------------------------------------------------------
+# Path words that mean "this link is NOT a single news article".
+NOT_ARTICLE_WORDS = {"tag", "tags", "author", "authors", "video", "videos",
+                     "topics", "category", "categories", "page", "search",
+                     "live", "podcast", "podcasts", "photos", "gallery",
+                     "login", "subscribe", "about", "contact", "privacy"}
+
+
+def looks_like_article(path):
+    """Guess from a URL path whether it points to one article.
+    News sites usually give articles either an /articles/ folder, a long
+    hyphenated 'slug' (e.g. /harambee-stars-yashinda-uganda) or a long
+    numeric id. Section and menu links are short and generic."""
+    segments = [s for s in path.lower().split("/") if s]
+    if not segments or NOT_ARTICLE_WORDS & set(segments):
+        return False
+    last = segments[-1]
+    return ("articles" in segments
+            or (last.count("-") >= 3 and len(last) >= 20)   # long slug
+            or any(ch.isdigit() for ch in last) and len(last) >= 8)  # id
+
+
+def discover(section_url, outlet, country, limit):
+    """Read a section page (e.g. an outlet's 'Michezo' page), find links that
+    look like articles on the same website, and append them to urls_2026.csv.
+    ALWAYS skim the printed list: remove anything that is not a 2026 article."""
+    from lxml import html as lxml_html   # installed together with trafilatura
+
+    utils.ensure_dirs()
+    page = lxml_html.fromstring(fetch_html(section_url))
+    page.make_links_absolute(section_url)          # turn /x/y into https://site/x/y
+    site = urlparse(section_url).netloc.replace("www.", "")
+
+    found = []
+    for element, attribute, link, _ in page.iterlinks():
+        if element.tag != "a":
+            continue
+        link = link.split("#")[0].split("?")[0]   # drop #anchors and ?tracking
+        link = link.removesuffix(".lite").removesuffix("/amp")  # light/mobile copies
+        parts = urlparse(link)
+        same_site = parts.netloc.replace("www.", "") == site
+        if same_site and looks_like_article(parts.path) and link not in found:
+            found.append(link)
+
+    # don't add URLs that are already in the list
+    existing = pd.read_csv(URLS_CSV) if URLS_CSV.exists() else \
+        pd.DataFrame(columns=["url", "outlet", "country"])
+    new = [u for u in found if u not in set(existing["url"])][:limit]
+
+    if new:
+        rows = pd.DataFrame({"url": new, "outlet": outlet, "country": country})
+        pd.concat([existing, rows], ignore_index=True).to_csv(URLS_CSV, index=False)
+    print(f"Found {len(found)} article-like links, added {len(new)} new ones:")
+    for u in new:
+        print("  ", u)
+    if not found:
+        print("No article links found - this page may load its content with "
+              "JavaScript. Copy URLs by hand for this outlet instead.")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Collect the 2026 Kiswahili test set")
     ap.add_argument("--sheets", nargs="+", metavar="NAME",
                     help="create blank labelling sheets for these annotators")
+    ap.add_argument("--discover", metavar="SECTION_URL",
+                    help="find article links on this section page and add them "
+                         "to urls_2026.csv (use with --outlet and --country)")
+    ap.add_argument("--outlet", default="", help="outlet name, e.g. 'Taifa Leo'")
+    ap.add_argument("--country", default="", help="e.g. Kenya")
+    ap.add_argument("--max", type=int, default=10,
+                    help="maximum new URLs to add from one page (default 10)")
     args = ap.parse_args()
     if args.sheets:
         make_sheets(args.sheets)
+    elif args.discover:
+        discover(args.discover, args.outlet, args.country, args.max)
     else:
         collect()
