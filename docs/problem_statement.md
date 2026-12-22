@@ -48,7 +48,7 @@ recent (2026) articles from local East African outlets.
 1. Prepare the MasakhaNEWS Swahili dataset for training and build classical
    TF-IDF baselines (Naive Bayes, Logistic Regression) as reference points.
 2. Collect and manually label a new test set of 2026 Kiswahili news articles from
-   Kenyan and Tanzanian outlets, measuring inter-annotator agreement.
+   BBC Swahili and the Kenyan outlet Taifa Leo, measuring inter-annotator agreement.
 3. Fine-tune AfroXLMR-base and, for comparison, XLM-RoBERTa-base on the training
    data.
 4. Evaluate all models on both the MasakhaNEWS test set and the 2026 test set
@@ -62,7 +62,8 @@ recent (2026) articles from local East African outlets.
   when a model trained on pre-2023 Kiswahili news is applied to articles
   published in 2026?
 - **RQ2 (source shift):** Does a model trained only on BBC Swahili articles
-  perform as well on articles from Kenyan and Tanzanian outlets?
+  perform as well on articles from a local Kenyan outlet (Taifa Leo)? BBC
+  Swahili 2026 articles act as the control: same source, newer date.
 - **RQ3 (value of African-language pre-training):** Does AfroXLMR, which received
   extra pre-training on African languages, outperform XLM-RoBERTa of the same
   size and architecture, and by how much do both outperform TF-IDF baselines?
@@ -89,9 +90,11 @@ recent (2026) articles from local East African outlets.
   politics, religion, sports, technology. Articles that fit none (e.g. weather,
   crime-only stories) are excluded from the 2026 set; each article gets one
   label.
-- **2026 set size:** about 140 articles (about 20 per topic) from **[TODO: choose
-  2-3 outlets, e.g. Taifa Leo (Kenya), Mwananchi (Tanzania), Habari Leo
-  (Tanzania)]**. This is small, so results on it are indicative, not definitive.
+- **2026 set:** 70 articles (BBC Swahili 34, Taifa Leo 36) labelled
+  independently by three annotators (Fleiss' kappa 0.728). Topics are uneven
+  (religion 2, business 4), so results on it are indicative, not definitive.
+  A Tanzanian outlet (Mwananchi) was planned but excluded because its
+  robots.txt forbids automated collection.
 - **Copyright:** the articles belong to their publishers. We will store URLs,
   dates and our labels publicly; full article text is kept for academic use
   only **[TODO: confirm with the lecturer how to share this in the repo]**.

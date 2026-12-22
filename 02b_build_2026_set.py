@@ -159,7 +159,19 @@ removed_none = (data["final"] == "none").sum()
 data = data[data["final"] != "none"].copy()
 
 # same input format as the training data: "Headline. Body text"
-data["text"] = [utils.build_input(h, t)
+def body_without_headline(headline, body):
+    """News websites repeat the headline at the top of the article body, so
+    the collected text often STARTS with the headline. MasakhaNEWS bodies
+    don't (6 of 1,658), so we remove it here; otherwise build_input would put
+    the headline in twice and the 2026 inputs would look different from
+    the training data."""
+    headline, body = str(headline).strip(), str(body).strip()
+    if headline and body.startswith(headline):
+        body = body[len(headline):].lstrip(" .:-\u2013")   # also drop separators
+    return body
+
+
+data["text"] = [utils.build_input(h, body_without_headline(h, t))
                 for h, t in zip(data["headline"], data["text"])]
 
 # make sure none of these articles also appear in MasakhaNEWS (would be leakage)

@@ -50,3 +50,28 @@ def ensure_dirs():
     for folder in [config.RAW_DIR, config.PROCESSED_DIR,
                    config.RESULTS_DIR, config.DOCS_DIR]:
         folder.mkdir(parents=True, exist_ok=True)
+
+
+def compute_metrics(y_true, y_pred):
+    """Score one model on one test set. Used by EVERY model (baselines and
+    fine-tuned transformers) so that all results are directly comparable.
+
+    Macro averages give every topic equal weight, so small topics
+    (entertainment, religion) count as much as big ones - the main metric
+    for imbalanced data. They are averaged only over the topics that occur
+    in THIS test set: the 2026 set has no BBC business articles, for example,
+    and a topic with no test articles can't be scored fairly.
+    """
+    from sklearn.metrics import accuracy_score, precision_recall_fscore_support
+
+    present = sorted(set(y_true))   # topics that actually occur in this test set
+    p, r, f, _ = precision_recall_fscore_support(
+        y_true, y_pred, labels=present, average="macro", zero_division=0)
+    _, _, wf, _ = precision_recall_fscore_support(
+        y_true, y_pred, labels=present, average="weighted", zero_division=0)
+    return {"n": len(y_true),
+            "accuracy": round(accuracy_score(y_true, y_pred), 4),
+            "macro_precision": round(p, 4),
+            "macro_recall": round(r, 4),
+            "macro_f1": round(f, 4),
+            "weighted_f1": round(wf, 4)}
