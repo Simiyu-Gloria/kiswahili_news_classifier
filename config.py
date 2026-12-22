@@ -73,3 +73,24 @@ MODELS = {
     "xlmr": "FacebookAI/xlm-roberta-base",
 }
 MAX_LENGTH = 512   # max tokens per article - revisited in Phase 4
+
+# ---------------------------------------------------------------
+# 7. Fine-tuning settings (Phase 5) - used by 04_finetune.py
+# ---------------------------------------------------------------
+RUNS_DIR = RESULTS_DIR / "runs"        # one predictions file per model/seed/test set
+BEST_MODEL_DIR = PROJECT_ROOT / "models" / "best"   # best model (not in git - too big)
+
+EPOCHS = 5            # max passes over the training data (early stopping may end sooner)
+LEARNING_RATE = 2e-5  # standard for base-size transformers; higher can make training unstable
+BATCH_SIZE = 8        # articles per step - 8 x 512 tokens fits a free Colab T4 GPU
+GRAD_ACCUM = 2        # add up 2 steps before updating -> behaves like batch size 16
+WARMUP_RATIO = 0.1    # first 10% of steps: learning rate rises slowly from 0
+WEIGHT_DECAY = 0.01   # mild regularisation against overfitting
+PATIENCE = 2          # stop if validation macro-F1 doesn't improve for 2 epochs
+
+# ---------------------------------------------------------------
+# 8. Published model (Phase 7 demo) - set after fine-tuning
+# ---------------------------------------------------------------
+# Hugging Face Hub repo the best model is uploaded to, e.g.
+# "kate-wanjiru/kiswahili-news-afroxlmr". Replace YOUR-HF-USERNAME.
+HF_MODEL_ID = "YOUR-HF-USERNAME/kiswahili-news-classifier"
