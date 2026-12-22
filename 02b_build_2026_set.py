@@ -53,7 +53,14 @@ if len(sheet_files) < 2:
 labels = pd.DataFrame({"id": articles["id"]})
 for path in sheet_files:
     name = path.stem.replace("labels_", "")
-    sheet = pd.read_csv(path, encoding="utf-8-sig")
+    # Sheets saved with Excel's plain "CSV" option use the old Windows
+    # encoding (cp1252) instead of UTF-8, so try UTF-8 first, then cp1252.
+    try:
+        sheet = pd.read_csv(path, encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        sheet = pd.read_csv(path, encoding="cp1252")
+        print(f"Note: {path.name} is not UTF-8 (saved by Excel as plain CSV) - "
+              "read as cp1252; labels are unaffected.")
     # normalise: "Sports " / "SPORTS" -> "sports"
     sheet["label"] = sheet["label"].astype(str).str.strip().str.lower()
     labels = labels.merge(sheet[["id", "label"]].rename(columns={"label": name}),
@@ -69,7 +76,9 @@ problems = []
 for name in annotators:
     bad = labels[~labels[name].isin(ALLOWED)]
     for _, row in bad.iterrows():
-        problems.append(f"  {name}: article {row['id']} has label '{row[name]}'")
+        blank = pd.isna(row[name]) or row[name] in ("nan", "")  # empty cell
+        shown = "(blank)" if blank else f"'{row[name]}'"
+        problems.append(f"  {name}: article {row['id']} has label {shown}")
 if problems:
     print("\nFix these labels first (allowed: "
           + ", ".join(sorted(ALLOWED)) + "):")
