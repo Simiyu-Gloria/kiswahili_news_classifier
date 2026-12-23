@@ -19,7 +19,7 @@ Full problem statement: `docs/problem_statement.md`. Team handover and status: `
   all from BBC Swahili. Train 1,658 | Validation 237 | Test 476 articles.
   Source: https://github.com/masakhane-io/masakhane-news
 - **2026 test set (our contribution):** 70 Kiswahili articles published in 2026
-  (BBC Swahili 34, Taifa Leo 36), each labelled independently by three annotators
+  (BBC Swahili 34, Taifa Leo 36), each labelled by three annotators
   following `docs/annotation_guidelines.md`; Fleiss' kappa = 0.728 (substantial
   agreement); ties resolved by group discussion (`data/annotation/adjudicated.csv`).
   The article texts belong to their publishers and are included for academic use only.

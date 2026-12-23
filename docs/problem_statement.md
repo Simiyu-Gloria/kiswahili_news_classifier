@@ -91,7 +91,7 @@ recent (2026) articles from local East African outlets.
   crime-only stories) are excluded from the 2026 set; each article gets one
   label.
 - **2026 set:** 70 articles (BBC Swahili 34, Taifa Leo 36) labelled
-  independently by three annotators (Fleiss' kappa 0.728). Topics are uneven
+  by three annotators (Fleiss' kappa 0.728). Topics are uneven
   (religion 2, business 4), so results on it are indicative, not definitive.
   A Tanzanian outlet (Mwananchi) was planned but excluded because its
   robots.txt forbids automated collection.
