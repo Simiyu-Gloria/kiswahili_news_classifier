@@ -39,6 +39,7 @@ label_tool.py             label 2026 articles in the terminal, one at a time
 notebooks/04_finetune_colab.ipynb   runs 04_finetune.py on Google Colab
 notebooks/06_demo_colab.ipynb       runs the demo app on Google Colab (public link)
 05_evaluate.py            final results, RQ1-RQ3, charts, error analysis
+06_robustness.py          95% bootstrap intervals and label check (52 agreed articles)
 app.py                    Gradio demo: paste an article -> predicted topic
 
 data/raw/                 original data + collected 2026 articles
@@ -78,6 +79,7 @@ python 02_baseline_tfidf.py     # baselines on both test sets (~15 s)
 python 03_token_analysis.py     # token lengths (downloads 2 tokenizers, ~1 min)
 # fine-tuning needs a GPU: open notebooks/04_finetune_colab.ipynb in Google Colab
 python 05_evaluate.py           # after results/runs/ exists: final results + charts
+python 06_robustness.py         # bootstrap intervals + label check (~3 minutes)
 python app.py                   # demo at http://127.0.0.1:7860
 ```
 (`02a_collect_2026.py` and `label_tool.py` were used to build the 2026 set; they

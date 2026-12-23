@@ -1,0 +1,13 @@
+test_set,n_articles,measure,observed,ci95_low,ci95_high
+MasakhaNEWS test,476,AfroXLMR-base macro-F1,0.868,0.834,0.901
+MasakhaNEWS test,476,XLM-R-base macro-F1,0.824,0.787,0.858
+MasakhaNEWS test,476,AfroXLMR minus XLM-R,0.045,0.02,0.071
+2026 - all,70,AfroXLMR-base macro-F1,0.731,0.624,0.833
+2026 - all,70,XLM-R-base macro-F1,0.757,0.654,0.85
+2026 - all,70,AfroXLMR minus XLM-R,-0.026,-0.084,0.036
+2026 - BBC Swahili,34,AfroXLMR-base macro-F1,0.758,0.648,0.906
+2026 - BBC Swahili,34,XLM-R-base macro-F1,0.803,0.704,0.921
+2026 - BBC Swahili,34,AfroXLMR minus XLM-R,-0.045,-0.143,0.051
+2026 - Taifa Leo,36,AfroXLMR-base macro-F1,0.721,0.563,0.798
+2026 - Taifa Leo,36,XLM-R-base macro-F1,0.721,0.563,0.798
+2026 - Taifa Leo,36,AfroXLMR minus XLM-R,0.0,-0.079,0.071

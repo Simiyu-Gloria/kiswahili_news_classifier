@@ -1,0 +1,7 @@
+model,test_set,macro_f1_all_articles,n_agreed,macro_f1_agreed_only
+AfroXLMR-base,2026 - all,0.731,52,0.747
+AfroXLMR-base,2026 - BBC Swahili,0.758,24,0.909
+AfroXLMR-base,2026 - Taifa Leo,0.721,28,0.635
+XLM-R-base,2026 - all,0.757,52,0.732
+XLM-R-base,2026 - BBC Swahili,0.803,24,0.901
+XLM-R-base,2026 - Taifa Leo,0.721,28,0.596
