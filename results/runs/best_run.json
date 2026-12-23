@@ -1,0 +1,6 @@
+{
+  "model": "xlmr",
+  "hub_name": "FacebookAI/xlm-roberta-base",
+  "seed": 123,
+  "val_macro_f1": 0.8797
+}

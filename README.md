@@ -49,7 +49,7 @@ models/                   fine-tuned model (not in git - published on Hugging Fa
 ```
 
 ## Installation
-Requires **Python 3.10 - 3.13** (developed on 3.13).
+Requires **Python 3.12 or newer** (developed on 3.13).
 
 ```bash
 python -m venv venv
@@ -82,17 +82,20 @@ python app.py                   # demo at http://127.0.0.1:7860
 (`02a_collect_2026.py` and `label_tool.py` were used to build the 2026 set; they
 don't need to be re-run.)
 
-## Results so far
+## Results
 Macro-F1 (main metric: every topic counts equally).
 
 | Model | MasakhaNEWS test | 2026 all | 2026 BBC | 2026 Taifa Leo |
 |---|---|---|---|---|
 | TF-IDF + Naive Bayes | 0.755 | 0.549 | 0.532 | 0.656 |
 | TF-IDF + Logistic Regression | 0.791 | 0.700 | 0.713 | 0.713 |
-| XLM-R-base (fine-tuned) | *Phase 5* | | | |
-| AfroXLMR-base (fine-tuned) | *Phase 5* | | | |
+| XLM-R-base (fine-tuned) | 0.824 ± 0.014 | 0.757 ± 0.038 | 0.803 ± 0.060 | 0.721 ± 0.015 |
+| AfroXLMR-base (fine-tuned) | 0.869 ± 0.012 | 0.731 ± 0.024 | 0.758 ± 0.037 | 0.721 ± 0.015 |
 
-Full tables: `results/baseline_metrics.csv`, later `results/final_results.csv`.
+Fine-tuned models: mean ± std over 3 seeds. Best model (chosen on validation): XLM-R-base, seed 123, published at https://huggingface.co/GloriaSimiyu/kiswahili-news-classifier
+
+
+Full tables: `results/final_results.csv`, (all models and test sets) and `results/research_questions.csv`.
 
 ## Citation
 Adelani, D. I., et al. (2023). *MasakhaNEWS: News Topic Classification for African

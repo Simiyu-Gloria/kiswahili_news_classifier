@@ -1,6 +1,6 @@
 """
 config.py - CENTRAL PROJECT SETTINGS
-Project : Kiswahili News Topic Classification (MIT 8331 NLP Mini Project 2026)
+Project : Kiswahili News Topic Classification
 
 Every script imports its paths, labels, seeds and model names from here,
 so a setting only ever needs to be changed in ONE place.
@@ -91,6 +91,5 @@ PATIENCE = 2          # stop if validation macro-F1 doesn't improve for 2 epochs
 # ---------------------------------------------------------------
 # 8. Published model (Phase 7 demo) - set after fine-tuning
 # ---------------------------------------------------------------
-# Hugging Face Hub repo the best model is uploaded to, e.g.
-# "kate-wanjiru/kiswahili-news-afroxlmr". Replace YOUR-HF-USERNAME.
-HF_MODEL_ID = "YOUR-HF-USERNAME/kiswahili-news-classifier"
+# Hugging Face Hub repo the best model is uploaded to
+HF_MODEL_ID = "GloriaSimiyu/kiswahili-news-classifier"
