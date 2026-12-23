@@ -1,0 +1,13 @@
+question,model,from,to,change
+RQ1 time drift (MasakhaNEWS test -> 2026 BBC),TF-IDF + Naive Bayes,0.7552,0.532,-0.2232
+RQ2 source shift (2026 BBC -> 2026 Taifa Leo),TF-IDF + Naive Bayes,0.532,0.6556,0.1236
+RQ1 time drift (MasakhaNEWS test -> 2026 BBC),TF-IDF + Logistic Regression,0.7905,0.7131,-0.0774
+RQ2 source shift (2026 BBC -> 2026 Taifa Leo),TF-IDF + Logistic Regression,0.7131,0.7127,-0.0004
+RQ1 time drift (MasakhaNEWS test -> 2026 BBC),XLM-R-base (fine-tuned),0.8237,0.8026,-0.0211
+RQ2 source shift (2026 BBC -> 2026 Taifa Leo),XLM-R-base (fine-tuned),0.8026,0.721,-0.0816
+RQ1 time drift (MasakhaNEWS test -> 2026 BBC),AfroXLMR-base (fine-tuned),0.8685,0.7576,-0.1109
+RQ2 source shift (2026 BBC -> 2026 Taifa Leo),AfroXLMR-base (fine-tuned),0.7576,0.7213,-0.0363
+RQ3 AfroXLMR vs XLM-R on MasakhaNEWS test,XLM-R -> AfroXLMR,0.8237,0.8685,0.0448
+RQ3 AfroXLMR vs XLM-R on 2026 - BBC Swahili,XLM-R -> AfroXLMR,0.8026,0.7576,-0.045
+RQ3 AfroXLMR vs XLM-R on 2026 - Taifa Leo,XLM-R -> AfroXLMR,0.721,0.7213,0.0003
+RQ3 AfroXLMR vs XLM-R on 2026 - all,XLM-R -> AfroXLMR,0.7574,0.7313,-0.0261

@@ -16,34 +16,31 @@ What this script does:
 Run:  python 01_data_preparation.py
 """
 
-import os
-import re
 import json
 import pandas as pd
 import matplotlib.pyplot as plt
+
+import config   # shared paths, labels and settings (see config.py)
+import utils    # shared helper functions (see utils.py)
 
 
 # ---------------------------------------------------------------
 # 1. Create the project folders
 # ---------------------------------------------------------------
-os.makedirs("data/raw", exist_ok=True)
-os.makedirs("data/processed", exist_ok=True)
-os.makedirs("results", exist_ok=True)
+utils.ensure_dirs()
 
 
 # ---------------------------------------------------------------
 # 2. Download the original data (tab-separated files)
 # ---------------------------------------------------------------
-BASE_URL = "https://raw.githubusercontent.com/masakhane-io/masakhane-news/main/data/swa/"
-
-train_raw = pd.read_csv(BASE_URL + "train.tsv", sep="\t")
-dev_raw = pd.read_csv(BASE_URL + "dev.tsv", sep="\t")
-test_raw = pd.read_csv(BASE_URL + "test.tsv", sep="\t")
+train_raw = pd.read_csv(config.MASAKHANEWS_URL + "train.tsv", sep="\t")
+dev_raw = pd.read_csv(config.MASAKHANEWS_URL + "dev.tsv", sep="\t")
+test_raw = pd.read_csv(config.MASAKHANEWS_URL + "test.tsv", sep="\t")
 
 # keep an untouched copy of the original data
-train_raw.to_csv("data/raw/swa_train_raw.csv", index=False)
-dev_raw.to_csv("data/raw/swa_dev_raw.csv", index=False)
-test_raw.to_csv("data/raw/swa_test_raw.csv", index=False)
+train_raw.to_csv(config.RAW_DIR / "swa_train_raw.csv", index=False)
+dev_raw.to_csv(config.RAW_DIR / "swa_dev_raw.csv", index=False)
+test_raw.to_csv(config.RAW_DIR / "swa_test_raw.csv", index=False)
 
 print("Columns:", list(train_raw.columns))
 print("Train size:", len(train_raw))
@@ -68,12 +65,8 @@ print("Train/Dev overlap :", dev_raw["text"].isin(train_raw["text"]).sum())
 # Light cleaning only. We do NOT remove stopwords or lowercase here,
 # because the transformer model (AfroXLMR) was pre-trained on normal text.
 # The TF-IDF baseline will lowercase the text by itself.
-def clean_text(text):
-    text = str(text)
-    text = re.sub(r"http\S+|www\.\S+", " ", text)  # remove web links
-    text = re.sub(r"\s+", " ", text)               # remove extra spaces / new lines
-    return text.strip()
-
+# The cleaning function itself now lives in utils.py (utils.clean_text),
+# so the 2026 test set and the demo app are cleaned in exactly the same way.
 
 # remove empty rows and duplicates
 train_raw = train_raw.dropna(subset=["text", "category"]).drop_duplicates(subset=["text"])
@@ -81,24 +74,32 @@ dev_raw = dev_raw.dropna(subset=["text", "category"]).drop_duplicates(subset=["t
 test_raw = test_raw.dropna(subset=["text", "category"]).drop_duplicates(subset=["text"])
 
 # join headline and body: "Headline. Body text..."
-train_raw["text_clean"] = (train_raw["headline"].apply(clean_text) + ". " + train_raw["text"].apply(clean_text))
-dev_raw["text_clean"] = (dev_raw["headline"].apply(clean_text) + ". " + dev_raw["text"].apply(clean_text))
-test_raw["text_clean"] = (test_raw["headline"].apply(clean_text) + ". " + test_raw["text"].apply(clean_text))
+# utils.build_input cleans both parts and joins them.
+# .copy() avoids pandas' "SettingWithCopyWarning" after the filtering above.
+train_raw, dev_raw, test_raw = train_raw.copy(), dev_raw.copy(), test_raw.copy()
+for df in (train_raw, dev_raw, test_raw):
+    df["text_clean"] = [utils.build_input(h, t)
+                        for h, t in zip(df["headline"], df["text"])]
 
 
 # ---------------------------------------------------------------
 # 5. Convert topic names to numbers
 # ---------------------------------------------------------------
-label_names = sorted(train_raw["category"].unique())
-label2id = {name: i for i, name in enumerate(label_names)}
-id2label = {i: name for i, name in enumerate(label_names)}
+# The label order is fixed in config.py (business = 0, ... technology = 6).
+# Safety check: every split must contain exactly the labels we expect,
+# otherwise a topic would silently get no number (NaN).
+for name, df in [("train", train_raw), ("dev", dev_raw), ("test", test_raw)]:
+    assert sorted(df["category"].unique()) == config.LABEL_NAMES, \
+        f"Unexpected labels in the {name} split: {sorted(df['category'].unique())}"
+
+label2id, id2label = config.LABEL2ID, config.ID2LABEL
 print("\nLabels:", label2id)
 
 train_raw["label"] = train_raw["category"].map(label2id)
 dev_raw["label"] = dev_raw["category"].map(label2id)
 test_raw["label"] = test_raw["category"].map(label2id)
 
-with open("data/processed/label_map.json", "w") as f:
+with open(config.LABEL_MAP_JSON, "w") as f:
     json.dump({"label2id": label2id, "id2label": id2label}, f, indent=2)
 
 
@@ -109,9 +110,9 @@ train = train_raw[["text_clean", "label", "category"]].rename(columns={"text_cle
 dev = dev_raw[["text_clean", "label", "category"]].rename(columns={"text_clean": "text", "category": "label_name"})
 test = test_raw[["text_clean", "label", "category"]].rename(columns={"text_clean": "text", "category": "label_name"})
 
-train.to_csv("data/processed/train.csv", index=False)
-dev.to_csv("data/processed/validation.csv", index=False)
-test.to_csv("data/processed/test.csv", index=False)
+train.to_csv(config.TRAIN_CSV, index=False)
+dev.to_csv(config.VAL_CSV, index=False)
+test.to_csv(config.TEST_CSV, index=False)
 
 
 # ---------------------------------------------------------------
@@ -131,6 +132,6 @@ plt.xlabel("Topic")
 plt.ylabel("Number of articles")
 plt.xticks(rotation=30)
 plt.tight_layout()
-plt.savefig("results/class_distribution.png", dpi=150)
+plt.savefig(config.RESULTS_DIR / "class_distribution.png", dpi=150)
 
 print("\nDone. Processed files saved in data/processed/")

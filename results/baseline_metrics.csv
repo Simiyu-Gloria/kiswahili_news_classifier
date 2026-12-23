@@ -1,3 +1,9 @@
-model,val_macro_f1,test_accuracy,test_macro_precision,test_macro_recall,test_macro_f1
-TF-IDF + Naive Bayes,0.6255,0.7773,0.8269,0.6684,0.6988
-TF-IDF + Logistic Regression,0.8108,0.8235,0.7958,0.7874,0.7905
+model,setting,test_set,val_macro_f1,n,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1
+TF-IDF + Naive Bayes,alpha=0.01,masakhanews_test,0.7555,476,0.8004,0.7679,0.7466,0.7552,0.8006
+TF-IDF + Naive Bayes,alpha=0.01,2026_all,0.7555,70,0.6143,0.6334,0.6727,0.5489,0.57
+TF-IDF + Naive Bayes,alpha=0.01,2026_new_source_local,0.7555,36,0.6944,0.6619,0.7227,0.6556,0.6346
+TF-IDF + Naive Bayes,alpha=0.01,2026_same_source_bbc,0.7555,34,0.5294,0.6881,0.6399,0.532,0.5183
+TF-IDF + Logistic Regression,C=10,masakhanews_test,0.8108,476,0.8235,0.7958,0.7874,0.7905,0.8248
+TF-IDF + Logistic Regression,C=10,2026_all,0.8108,70,0.7,0.7666,0.7723,0.6997,0.6765
+TF-IDF + Logistic Regression,C=10,2026_new_source_local,0.8108,36,0.75,0.6934,0.787,0.7127,0.6924
+TF-IDF + Logistic Regression,C=10,2026_same_source_bbc,0.8108,34,0.6471,0.8123,0.7196,0.7131,0.6543

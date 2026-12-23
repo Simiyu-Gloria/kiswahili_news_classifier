@@ -1,0 +1,7 @@
+model,dataset,articles,mean_words,mean_tokens,median_tokens,p90_tokens,tokens_per_word,pct_truncated_at_256,pct_truncated_at_512
+afroxlmr,MasakhaNEWS train,1658,562,905,805,1661,1.61,86.2,75.2
+afroxlmr,MasakhaNEWS test,476,553,887,795,1598,1.61,84.7,74.2
+afroxlmr,2026 test,70,795,1299,1221,2459,1.64,95.7,78.6
+xlmr,MasakhaNEWS train,1658,562,905,805,1661,1.61,86.2,75.2
+xlmr,MasakhaNEWS test,476,553,887,795,1598,1.61,84.7,74.2
+xlmr,2026 test,70,795,1299,1221,2459,1.64,95.7,78.6

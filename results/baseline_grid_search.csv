@@ -1,0 +1,10 @@
+model,setting,val_macro_f1
+TF-IDF + Naive Bayes,alpha=0.01,0.7555
+TF-IDF + Naive Bayes,alpha=0.05,0.7472
+TF-IDF + Naive Bayes,alpha=0.1,0.6255
+TF-IDF + Naive Bayes,alpha=0.5,0.4791
+TF-IDF + Naive Bayes,alpha=1.0,0.413
+TF-IDF + Logistic Regression,C=0.1,0.7533
+TF-IDF + Logistic Regression,C=1,0.7919
+TF-IDF + Logistic Regression,C=10,0.8108
+TF-IDF + Logistic Regression,C=100,0.7987

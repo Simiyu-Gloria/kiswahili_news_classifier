@@ -1,0 +1,17 @@
+model,model_name,test_set,n,runs,macro_f1_mean,macro_f1_std,accuracy_mean,accuracy_std,weighted_f1_mean
+TF-IDF + Naive Bayes,TF-IDF + Naive Bayes,masakhanews_test,476,1,0.7552,,0.8004,,0.8006
+TF-IDF + Logistic Regression,TF-IDF + Logistic Regression,masakhanews_test,476,1,0.7905,,0.8235,,0.8248
+xlmr,XLM-R-base (fine-tuned),masakhanews_test,476,3,0.8237,0.0135,0.862,0.0108,0.8619
+afroxlmr,AfroXLMR-base (fine-tuned),masakhanews_test,476,3,0.8685,0.0123,0.888,0.0044,0.8882
+TF-IDF + Naive Bayes,TF-IDF + Naive Bayes,2026_same_source_bbc,34,1,0.532,,0.5294,,0.5183
+TF-IDF + Logistic Regression,TF-IDF + Logistic Regression,2026_same_source_bbc,34,1,0.7131,,0.6471,,0.6543
+xlmr,XLM-R-base (fine-tuned),2026_same_source_bbc,34,3,0.8026,0.0598,0.8137,0.0449,0.8234
+afroxlmr,AfroXLMR-base (fine-tuned),2026_same_source_bbc,34,3,0.7576,0.0367,0.7745,0.0339,0.8017
+TF-IDF + Naive Bayes,TF-IDF + Naive Bayes,2026_new_source_local,36,1,0.6556,,0.6944,,0.6346
+TF-IDF + Logistic Regression,TF-IDF + Logistic Regression,2026_new_source_local,36,1,0.7127,,0.75,,0.6924
+xlmr,XLM-R-base (fine-tuned),2026_new_source_local,36,3,0.721,0.0146,0.7593,0.0161,0.7075
+afroxlmr,AfroXLMR-base (fine-tuned),2026_new_source_local,36,3,0.7213,0.015,0.7593,0.0161,0.706
+TF-IDF + Naive Bayes,TF-IDF + Naive Bayes,2026_all,70,1,0.5489,,0.6143,,0.57
+TF-IDF + Logistic Regression,TF-IDF + Logistic Regression,2026_all,70,1,0.6997,,0.7,,0.6765
+xlmr,XLM-R-base (fine-tuned),2026_all,70,3,0.7574,0.0384,0.7857,0.0286,0.7813
+afroxlmr,AfroXLMR-base (fine-tuned),2026_all,70,3,0.7313,0.0241,0.7667,0.0218,0.7735
