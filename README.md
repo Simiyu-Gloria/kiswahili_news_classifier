@@ -37,6 +37,7 @@ label_tool.py             label 2026 articles in the terminal, one at a time
 03_token_analysis.py      token lengths / truncation -> model and max_length choice
 04_finetune.py            fine-tune AfroXLMR and XLM-R (3 seeds each) on a GPU
 notebooks/04_finetune_colab.ipynb   runs 04_finetune.py on Google Colab
+notebooks/06_demo_colab.ipynb       runs the demo app on Google Colab (public link)
 05_evaluate.py            final results, RQ1-RQ3, charts, error analysis
 app.py                    Gradio demo: paste an article -> predicted topic
 
@@ -95,7 +96,13 @@ Macro-F1 (main metric: every topic counts equally).
 Fine-tuned models: mean ± std over 3 seeds. Best model (chosen on validation): XLM-R-base, seed 123, published at https://huggingface.co/GloriaSimiyu/kiswahili-news-classifier
 
 
-Full tables: `results/final_results.csv`, (all models and test sets) and `results/research_questions.csv`.
+Full tables: `results/final_results.csv` (all models and test sets) and `results/research_questions.csv`.
+
+## Demo
+Open in Colab: https://colab.research.google.com/github/Simiyu-Gloria/kiswahili_news_classifier/blob/main/notebooks/06_demo_colab.ipynb
+Run both cells; the app opens in Colab and prints a public link. Screenshots: `docs/screenshots/`.
+
+![Demo: a Kiswahili sports article classified as sports](docs/screenshots/demo_example_sports.png)
 
 ## Citation
 Adelani, D. I., et al. (2023). *MasakhaNEWS: News Topic Classification for African
